@@ -1,7 +1,7 @@
 const userModel = require("../models/user.model");
 const { validateSignupData } = require("../utils/validation");
 const validator = require("validator");
-
+const BlackListToken = require("../models/BlackListToken.model");
 module.exports.registerUser = async (req, res) => {
   try {
     // 1. Validate incoming data
@@ -20,12 +20,14 @@ module.exports.registerUser = async (req, res) => {
     // 3. Create new user (password will be auto-hashed by pre-save hook)
     const newUser = new userModel({ username, email, password });
 
-    // 4. Generate token
+    
+    // 4. Save user
+    await newUser.save();
+    
+    // 5. Generate token
     const token = newUser.generateAuthToken();
     res.cookie("token", token, { httpOnly: true, secure: true });
 
-    // 5. Save user
-    await newUser.save();
 
     res
       .status(201)
@@ -67,6 +69,37 @@ module.exports.loginUser = async (req, res) => {
     res.cookie("token", token, { httpOnly: true, secure: true });
     res.status(200).json({ message: "Login Successful", success: true, token });
 
+  } catch (error) {
+    res.status(500).json({
+      message: "Internal server error",
+      success: false,
+      error: error.message
+    });
+  }
+};
+
+module.exports.profile = async (req, res) => {
+  try {
+    const user = await userModel.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found", success: false });
+    }
+    res.status(200).json({ message: "User profile", success: true, user });
+  } catch (error) {
+    res.status(500).json({
+      message: "Internal server error",
+      success: false,
+      error: error.message
+    });
+  }
+};
+
+module.exports.logoutUser = async (req, res) => {
+  try {
+    res.clearCookie("token");
+    const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
+    await BlackListToken.create({ token });
+    res.status(200).json({ message: "Logout successful", success: true });
   } catch (error) {
     res.status(500).json({
       message: "Internal server error",
