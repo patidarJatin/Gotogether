@@ -9,7 +9,10 @@ const app = express();
 require('dotenv').config();
 require('./config/db')
 
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5173",   // frontend origin
+    credentials: true,                // allow credentials
+  }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
