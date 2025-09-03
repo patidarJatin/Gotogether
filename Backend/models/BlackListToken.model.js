@@ -10,7 +10,7 @@ const blackListTokenSchema = new mongoose.Schema({
         type: Date,
         required: true,
         default: Date.now,
-        expires:  86400,//24 hours
+        expires:  43200,//12 hours
     },
 });
 
