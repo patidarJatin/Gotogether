@@ -1,0 +1,187 @@
+import React, { useState, useEffect } from "react";
+import { LuLogIn } from "react-icons/lu";
+import { FcGoogle } from "react-icons/fc";
+import { FaArrowLeft, FaEye, FaEyeSlash, FaLock } from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
+import { Link, useNavigate } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { useDispatch, useSelector } from "react-redux";
+import { userLogin } from "../../store/actions/UserAction";
+import { handleError, handleSuccess } from "../../utils/Toast";
+
+const Login = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  // Redux state
+  const { data, error, loading } = useSelector((state) => state.userReducer);
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  // ✅ Watch Redux state for success/error
+  useEffect(() => {
+    if (error) handleError(error);
+    if (data) {
+      handleSuccess("Login Successful 🎉");
+      setTimeout(() => {
+              navigate("/home");
+            }, 800);
+    }
+  }, [error, data]);
+
+  // Formik Setup
+  const initialValues = { email: "", password: "" };
+
+  const loginSchema = Yup.object({
+    email: Yup.string()
+      .email("Invalid email address")
+      .required("Email is required"),
+    password: Yup.string()
+      .min(8, "Password must be at least 8 characters")
+      .max(10, "Password cannot exceed 10 characters")
+      .required("Password is required")
+      .matches(
+        /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])/,
+        "Must contain 1 uppercase, 1 lowercase, 1 number, and 1 special character"
+      ),
+  });
+
+  const { values, errors, touched, handleBlur, handleChange, handleSubmit } =
+    useFormik({
+      initialValues,
+      validationSchema: loginSchema,
+      onSubmit: async (values) => {
+        dispatch(userLogin(values.email, values.password));
+      },
+    });
+
+  const loginWithGoogle = () => {
+    window.open("http://localhost:3000/auth/google", "_self");
+  };
+
+  return (
+    <div className="flex items-center justify-center w-full h-screen bg-[#FAFAF5]">
+      <div className="w-[80vw] max-w-md backdrop-blur-md shadow-xl rounded-2xl p-10 bg-white">
+        {/* Logo */}
+        <div className="flex justify-center mb-2">
+          <LuLogIn className="text-xl w-12 h-10 bg-[#f6f1e0] p-1 rounded-xl shadow-lg" />
+        </div>
+
+        {/* Title */}
+        <h2 className="text-xl font-bold text-center text-gray-800 mb-1 font-serif">
+          Welcome Back
+        </h2>
+        <p className="text-center text-gray-500 text-xs mb-8 font-semibold">
+          Login to Continue
+        </p>
+
+        {/* Form */}
+        <form onSubmit={handleSubmit}>
+          {/* Email */}
+          <div className="flex flex-col mb-3">
+            <label htmlFor="email" className="font-semibold font-sans text-lg">
+              Email
+            </label>
+            <div className="flex relative gap-2 p-2">
+              <MdEmail className="absolute mt-2 text-lg text-gray-600" />
+              <input
+                className="border-b py-1 px-7 outline-none w-full"
+                type="email"
+                name="email"
+                placeholder="Enter Your Email"
+                value={values.email}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+            </div>
+            {errors.email && touched.email && (
+              <p className="text-red-500 text-xs">{errors.email}</p>
+            )}
+          </div>
+
+          {/* Password */}
+          <div className="flex flex-col mb-3">
+            <label
+              htmlFor="password"
+              className="font-semibold font-sans text-lg"
+            >
+              Password
+            </label>
+            <div className="flex relative gap-2 p-2 w-full">
+              <FaLock className="absolute left-2 top-1/2 -translate-y-1/2 text-lg text-gray-600" />
+              <input
+                className="border-b py-1 px-7 outline-none w-full"
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Enter Your Password"
+                value={values.password}
+                onChange={handleChange}
+                onBlur={handleBlur}
+              />
+              <span
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-xl cursor-pointer"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <FaEye /> : <FaEyeSlash />}
+              </span>
+            </div>
+            {errors.password && touched.password && (
+              <p className="text-red-500 text-xs">{errors.password}</p>
+            )}
+            <div className="text-right mt-1">
+              <Link
+                to="/forgetPassword"
+                className="text-sm text-blue-500 hover:underline"
+              >
+                Forgot Password?
+              </Link>
+            </div>
+          </div>
+
+          {/* Submit Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className={`w-full py-2 rounded-xl text-white font-semibold shadow-lg transition-all duration-200 flex items-center justify-center gap-3 ${
+              loading
+                ? "bg-gray-500 cursor-not-allowed"
+                : "bg-gray-900 hover:scale-105"
+            }`}
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+        </form>
+
+        {/* Divider */}
+        <div className="flex items-center my-4">
+          <hr className="flex-1 border-gray-300" />
+          <span className="px-3 text-gray-400 text-sm">Or sign in with</span>
+          <hr className="flex-1 border-gray-300" />
+        </div>
+
+        {/* Other Options */}
+        <div className="flex flex-col gap-4">
+          <button
+            onClick={loginWithGoogle}
+            className="w-full py-2 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
+          >
+            <FcGoogle className="text-lg" />
+            <span>Continue with Google</span>
+          </button>
+          <button
+            onClick={() => navigate("/users/signup")}
+            className="w-full py-2 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
+          >
+            <FaArrowLeft /> <span>Create New Account</span>
+          </button>
+        </div>
+      </div>
+      <ToastContainer />
+    </div>
+  );
+};
+
+export default Login;
+
