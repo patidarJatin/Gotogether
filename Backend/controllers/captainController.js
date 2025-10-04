@@ -8,7 +8,8 @@ module.exports.registerCaptain = async (req, res) => {
     // 1. Validate incoming data
     captainValidate(req);
 
-    const { username, email, password, color, plate, capacity, vehicleType } = req.body;
+    const { username, email, password } = req.body;
+    // const { color, plate, capacity, vehicleType } = req.body.vehicle
 
     // 2. Check if captain already exists
     const existingUser = await captainModel.findOne({ email });
@@ -18,18 +19,19 @@ module.exports.registerCaptain = async (req, res) => {
         success: false,
       });
     }
-
+  
+   
     // 3. Create new captain (with nested `vehical`)
     const newCaptain = new captainModel({
       username,
       email,
       password,
-      vehical: {
-        color,
-        plate,
-        capacity,
-        vehicleType,
-      },
+      // vehicle: {
+      //   color,
+      //   plate,
+      //   capacity,
+      //   vehicleType,
+      // },
     });
 
     // 4. Save captain

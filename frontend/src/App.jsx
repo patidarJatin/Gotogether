@@ -1,9 +1,6 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Routing from './utils/Routing'
-import Navbar from './components/Navbar'
-
-
-
+import Navbar from './components/pages/Navbar'
 const App = () => {
   return (
     <div>

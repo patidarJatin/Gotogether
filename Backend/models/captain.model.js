@@ -34,30 +34,32 @@ const captainSchema = new mongoose.Schema({
         enum: ["active", "inactive"],
         default: "inactive",
       },
-      vehical:{
+      vehicle:{
         color:{
             type: String,
-            required: [true, "Please provide a color"],
+            // required: [true, "Please provide a color"],
             trim: true,
             minlength: 3,
             maxlength: 30,
         },
         plate:{
             type: String,
-            required: [true, "Please provide a plate"],
+            // required: [true, "Please provide a plate"],
             trim: true,
             minlength: 3,
             maxlength: 30,
-            unique: true
+            sparse: true, 
+            // unique: true,
+            
         },
         capacity:{
             type: Number,
-            required: true,
+            // required: true,
             min: [1, "Capacity must be at least 1"]
         },
         vehicleType:{
             type: String,
-            required: true,
+            // required: true,
             trim: true,
             enum:["car","bike","scooter"]
         }

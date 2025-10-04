@@ -23,13 +23,15 @@ const Login = () => {
   // ✅ Watch Redux state for success/error
   useEffect(() => {
     if (error) handleError(error);
+  }, [error]);
+  
+  useEffect(() => {
     if (data) {
-      handleSuccess("Login Successful 🎉");
-      setTimeout(() => {
-              navigate("/home");
-            }, 800);
+      navigate("/home");
+      handleSuccess("Login Successful 🎉"); 
     }
-  }, [error, data]);
+  }, [data]);
+  
 
   // Formik Setup
   const initialValues = { email: "", password: "" };
@@ -40,7 +42,7 @@ const Login = () => {
       .required("Email is required"),
     password: Yup.string()
       .min(8, "Password must be at least 8 characters")
-      .max(10, "Password cannot exceed 10 characters")
+      .max(50, "Password cannot exceed 50 characters")
       .required("Password is required")
       .matches(
         /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])/,
@@ -62,30 +64,34 @@ const Login = () => {
   };
 
   return (
-    <div className="flex items-center justify-center w-full h-screen bg-[#FAFAF5]">
-      <div className="w-[80vw] max-w-md backdrop-blur-md shadow-xl rounded-2xl p-10 bg-white">
-        {/* Logo */}
-        <div className="flex justify-center mb-2">
-          <LuLogIn className="text-xl w-12 h-10 bg-[#f6f1e0] p-1 rounded-xl shadow-lg" />
-        </div>
+    <div className="fixed inset-0 flex items-center justify-center z-50">
+    {/* 🔹 Background Overlay (blurs everything behind) */}
+    <div className="absolute inset-0 backdrop-blur-sm  bg-black/20"  onClick={()=>navigate('/home')}></div>
 
-        {/* Title */}
-        <h2 className="text-xl font-bold text-center text-gray-800 mb-1 font-serif">
-          Welcome Back
-        </h2>
-        <p className="text-center text-gray-500 text-xs mb-8 font-semibold">
-          Login to Continue
-        </p>
+    {/* 🔹 Login Card */}
+    <div className="relative w-[80vw] max-w-md shadow-xl rounded-2xl lg:p-10 p-5 bg-white backdrop-blur-sm z-10">
+      {/* Logo */}
+      <div className="flex justify-center mb-2">
+        <LuLogIn className="text-xl w-12 h-9 bg-[#f0eee9] p-1 rounded-xl shadow-lg" />
+      </div>
+
+      {/* Title */}
+      <h2 className="text-xl font-bold text-center text-gray-800 mb-1 font-serif">
+        Welcome Back
+      </h2>
+      <p className="text-center text-gray-500 text-xs mb-7 font-semibold">
+        Login to Continue
+      </p>
 
         {/* Form */}
         <form onSubmit={handleSubmit}>
           {/* Email */}
-          <div className="flex flex-col mb-3">
-            <label htmlFor="email" className="font-semibold font-sans text-lg">
+          <div className="flex flex-col mb-2">
+            <label htmlFor="email" className="font-semibold font-sans">
               Email
             </label>
             <div className="flex relative gap-2 p-2">
-              <MdEmail className="absolute mt-2 text-lg text-gray-600" />
+              <MdEmail className="absolute mt-2 text-lg text-gray-800" />
               <input
                 className="border-b py-1 px-7 outline-none w-full"
                 type="email"
@@ -102,15 +108,15 @@ const Login = () => {
           </div>
 
           {/* Password */}
-          <div className="flex flex-col mb-3">
+          <div className="flex flex-col mb-2">
             <label
               htmlFor="password"
-              className="font-semibold font-sans text-lg"
+              className="font-semibold font-sans "
             >
               Password
             </label>
             <div className="flex relative gap-2 p-2 w-full">
-              <FaLock className="absolute left-2 top-1/2 -translate-y-1/2 text-lg text-gray-600" />
+              <FaLock className="absolute left-2 top-1/2 -translate-y-1/2 text-lg text-gray-800" />
               <input
                 className="border-b py-1 px-7 outline-none w-full"
                 type={showPassword ? "text" : "password"}
@@ -144,7 +150,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={loading}
-            className={`w-full py-2 rounded-xl text-white font-semibold shadow-lg transition-all duration-200 flex items-center justify-center gap-3 ${
+            className={`w-full py-1.5 rounded-xl text-white font-semibold shadow-lg transition-all duration-200 flex items-center justify-center gap-3 ${
               loading
                 ? "bg-gray-500 cursor-not-allowed"
                 : "bg-gray-900 hover:scale-105"
@@ -155,7 +161,7 @@ const Login = () => {
         </form>
 
         {/* Divider */}
-        <div className="flex items-center my-4">
+        <div className="flex items-center my-2">
           <hr className="flex-1 border-gray-300" />
           <span className="px-3 text-gray-400 text-sm">Or sign in with</span>
           <hr className="flex-1 border-gray-300" />
@@ -165,14 +171,14 @@ const Login = () => {
         <div className="flex flex-col gap-4">
           <button
             onClick={loginWithGoogle}
-            className="w-full py-2 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
+            className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
           >
             <FcGoogle className="text-lg" />
             <span>Continue with Google</span>
           </button>
           <button
-            onClick={() => navigate("/users/signup")}
-            className="w-full py-2 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
+            onClick={() => navigate("/users/register")}
+            className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
           >
             <FaArrowLeft /> <span>Create New Account</span>
           </button>

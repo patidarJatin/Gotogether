@@ -6,6 +6,11 @@ export const userLogin = (email, password) => async (dispatch) => {
   try {
     dispatch(requestStart());
     const { data } = await api.post("/users/login", { email, password });
+     // ✅ Save token in localStorage
+    if (data.token) {
+      localStorage.setItem("token", data.token);
+    }
+
     dispatch(requestSuccess(data));
   } catch (error) {
     dispatch(requestFail(error.response?.data?.message || "Login failed"));
@@ -17,6 +22,10 @@ export const userSignup = (formData) => async (dispatch) => {
   try {
     dispatch(requestStart());
     const { data } = await api.post("/users/register", formData);
+     // ✅ Save token in localStorage
+     if (data.token) {
+      localStorage.setItem("token", data.token);
+    }
     dispatch(requestSuccess(data));
   } catch (error) {
     dispatch(requestFail(error.response?.data?.message || "Signup failed"));
@@ -38,6 +47,7 @@ export const fetchUserProfile = () => async (dispatch) => {
 export const userLogout = () => async (dispatch) => {
   try {
     await api.post("/users/logout");
+    localStorage.removeItem("token");
     dispatch(clearUser());
   } catch (error) {
     console.error(error);
