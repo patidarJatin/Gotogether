@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { FiMapPin, FiSquare, FiSend } from "react-icons/fi";
 
@@ -7,16 +6,17 @@ export default function FirstTrip() {
   const [destination, setDestination] = useState("");
 
   return (
-    <div className="h-[90vh] flex items-center justify-center bg-white px-6">
+    <div className="mt-7 md:mt-0 md:h-[90vh] flex items-center justify-center bg-[10%] px-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl items-center">
         {/* Left Section */}
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold leading-tight">
-            Get ready for your <br /> first trip
+          <h1 className="text-3xl md:text-4xl font-bold  font-sans leading-tight">
+            Your Next <br />
+            <span className="font-sans">College Ride Awaits</span>
           </h1>
-          <p className="text-gray-600 text-lg">
-            Discover the convenience of Uber. Request a ride now, or schedule one
-            for later directly from your browser.
+          <p className="text-gray-900 text-lg">
+            Discover a smarter way to travel together — find, share, or offer
+            rides easily with GoTogether.
           </p>
 
           <div className="p-4 space-y-4 shadow-md rounded-2xl border border-gray-200">
@@ -54,9 +54,7 @@ export default function FirstTrip() {
           <img
             src="generated-image.png"
             alt=" Ride Illustration"
-            // className="rounded-2xl shadow-lg w-full max-w-md"
-            className="rounded-2xl shadow-lg w-full h-[450px] object-cover"
-
+            className="rounded-2xl shadow-lg w-full h-[10%] object-cover"
           />
         </div>
       </div>

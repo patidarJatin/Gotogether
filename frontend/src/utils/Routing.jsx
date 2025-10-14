@@ -17,7 +17,7 @@ const Routing = () => {
   return (
     <div>
       <Routes>
-        <Route path='/home' element={<Home/>}/>
+        <Route path='/' element={<Home/>}/>
         <Route path='/rides' element={<UserProtectWrapper><Rides/></UserProtectWrapper>}/>
 
         <Route path='/users/register' element={<Signup/>}/>

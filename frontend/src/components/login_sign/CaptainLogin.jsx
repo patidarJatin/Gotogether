@@ -28,7 +28,7 @@ const CaptainLogin = () => {
   useEffect(() => {
     if (data) {
       handleSuccess("Login Successful 🎉");
-      const timer = setTimeout(() => navigate("/home"), 800);
+      const timer = setTimeout(() => navigate("/"), 800);
       return () => clearTimeout(timer);
     }
   }, [data]);
@@ -67,7 +67,7 @@ const CaptainLogin = () => {
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">
     {/* 🔹 Background Overlay (blurs everything behind) */}
-    <div className="absolute inset-0 backdrop-blur-sm  bg-black/20"  onClick={()=>navigate('/home')}></div>
+    <div className="absolute inset-0 backdrop-blur-sm  bg-black/20"  onClick={()=>navigate('/')}></div>
 
     {/* 🔹 Login Card */}
     <div className="relative w-[80vw] max-w-md shadow-xl rounded-2xl p-10 bg-white backdrop-blur-sm z-10">

@@ -1,17 +1,106 @@
+// import React, { useEffect } from "react";
+// import { useDispatch, useSelector } from "react-redux";
+// import { useNavigate } from "react-router-dom";
+// import { fetchUserProfile } from "../../store/actions/UserAction";
+
+// const PersonalInfo = () => {
+//   const dispatch = useDispatch();
+//   const navigate = useNavigate();
+
+//   const { data, loading, error } = useSelector((state) => state.userReducer);
+//   const token = localStorage.getItem("token");
+
+//   // 🔹 Redirect if not logged in
+//   useEffect(() => {
+//     if (!token) {
+//       navigate("/users/login");
+//     } else {
+//       dispatch(fetchUserProfile());
+//     }
+//   }, [token, dispatch, navigate]);
+
+//   const user = data?.user;
+//   return (
+//     <div className="max-w-xl mx-auto bg-white shadow-md rounded-lg p-6 mt-8">
+//       {/* Title */}
+//       <h2 className="text-3xl font-bold mb-6">Personal info</h2>
+
+//       {/* Profile Section */}
+//       <div className=" mb-6">
+//           {/* Avatar */}
+//           <div className="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center">
+//             {/* You can use an <img /> for actual image */}
+//             <svg className="w-12 h-12 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+//               <circle cx="12" cy="9" r="5" />
+//               <path d="M12 14c-4.418 0-8 1.79-8 4v1h16v-1c0-2.21-3.582-4-8-4z" />
+//             </svg>
+//           </div>
+         
+        
+//       </div>
+
+//       {/* Info Sections */}
+//       {data.map((item,key)=>{
+//         <div className="space-y-5">
+//         {/* Name */}
+//         <div>
+//           <div className="text-sm text-gray-500">Name</div>
+//           <div className="font-medium">{item.username}</div>
+//         </div>
+//         {/* Phone */}
+//         <div>
+//           <div className="text-sm text-gray-500">Phone number</div>
+//           <div className="flex items-center font-medium">
+//             +918305957906
+//             <span className="ml-2">
+//               <svg className="w-4 h-4 text-yellow-400 inline" fill="currentColor" viewBox="0 0 20 20">
+//                 <circle cx="10" cy="10" r="10" />
+//               </svg>
+//             </span>
+//           </div>
+//         </div>
+//         {/* Email */}
+//         <div>
+//           <div className="text-sm text-gray-500">Email</div>
+//           <div className="flex items-center font-medium">
+//             {item.email}
+//             <span className="ml-2">
+//               <svg className="w-4 h-4 text-green-500 inline" fill="currentColor" viewBox="0 0 20 20">
+//                 <circle cx="10" cy="10" r="10" />
+//               </svg>
+//             </span>
+//           </div>
+//         </div>
+//         {/* Language */}
+//         <div>
+//           <div className="text-sm text-gray-500">Language</div>
+//           <div className="font-medium flex items-center">
+//             Update device language
+//             <svg className="w-4 h-4 text-gray-400 ml-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+//               <path d="M9 5l7 7-7 7" />
+//             </svg>
+//           </div>
+//         </div>
+//       </div>
+//       })}
+//     </div>
+//   );
+// };
+
+// export default PersonalInfo;
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { fetchUserProfile } from "../../store/actions/UserAction";
-// import { fetchUserProfile } from "../store/actions/UserAction"; // ✅ adjust path
 
-const ProfilePage = () => {
+const PersonalInfo = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const { data, loading, error } = useSelector((state) => state.userReducer);
   const token = localStorage.getItem("token");
 
-  // 🔹 Redirect if not logged in
+  // Redirect if not logged in
   useEffect(() => {
     if (!token) {
       navigate("/users/login");
@@ -22,48 +111,102 @@ const ProfilePage = () => {
 
   const user = data?.user;
 
+  if (loading) {
+    return <div className="max-w-xl mx-auto p-6 mt-8">Loading...</div>;
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-xl mx-auto p-6 mt-8 text-red-600">
+        Error loading user info: {error}
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null; // or some placeholder
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="bg-white shadow-lg rounded-2xl p-6 w-full max-w-md">
-        <h2 className="text-2xl font-bold text-gray-800 mb-4">Profile</h2>
+    <div className="max-w-xl mx-auto bg-white shadow-md rounded-lg p-6 mt-8">
+      {/* Title */}
+      <h2 className="text-3xl font-bold mb-6">Personal info</h2>
 
-        {loading ? (
-          <p className="text-gray-500">Loading profile...</p>
-        ) : error ? (
-          <p className="text-red-500">Error: {error}</p>
-        ) : (
-          user && (
-            <div className="space-y-4">
-              {/* Avatar */}
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold text-lg">
-                  {user.username ? user.username[0].toUpperCase() : "?"}
-                </div>
-                <div>
-                  <p className="text-lg font-semibold">{user.username}</p>
-                  <p className="text-sm text-gray-500">{user.email}</p>
-                </div>
-              </div>
+      {/* Profile Section */}
+      <div className="mb-6">
+        {/* Avatar */}
+        <div className="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center">
+          {/* You can use an <img /> for actual image */}
+          <svg
+            className="w-12 h-12 text-gray-400"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="9" r="5" />
+            <path d="M12 14c-4.418 0-8 1.79-8 4v1h16v-1c0-2.21-3.582-4-8-4z" />
+          </svg>
+        </div>
+      </div>
 
-              {/* Status */}
-              <div className="bg-gray-100 p-3 rounded-md">
-                <span className="text-sm text-gray-600">Status:</span>
-                <p
-                  className={`font-medium ${
-                    user.status === "active"
-                      ? "text-green-600"
-                      : "text-red-600"
-                  }`}
-                >
-                  {user.status || "Unknown"}
-                </p>
-              </div>
-            </div>
-          )
-        )}
+      {/* Info Sections */}
+      <div className="space-y-5">
+        {/* Name */}
+        <div>
+          <div className="text-sm text-gray-500">Name</div>
+          <div className="font-medium">{user.username}</div>
+        </div>
+        {/* Phone */}
+        <div>
+          <div className="text-sm text-gray-500">Phone number</div>
+          <div className="flex items-center font-medium">
+            {user.phone || "+918305957906"}
+            <span className="ml-2">
+              <svg
+                className="w-4 h-4 text-yellow-400 inline"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <circle cx="10" cy="10" r="10" />
+              </svg>
+            </span>
+          </div>
+        </div>
+        {/* Email */}
+        <div>
+          <div className="text-sm text-gray-500">Email</div>
+          <div className="flex items-center font-medium">
+            {user.email}
+            <span className="ml-2">
+              <svg
+                className="w-4 h-4 text-green-500 inline"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <circle cx="10" cy="10" r="10" />
+              </svg>
+            </span>
+          </div>
+        </div>
+        {/* Language */}
+        <div>
+          <div className="text-sm text-gray-500">Language</div>
+          <div className="font-medium flex items-center">
+            Update device language
+            <svg
+              className="w-4 h-4 text-gray-400 ml-2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 
-export default ProfilePage;
+export default PersonalInfo;
+

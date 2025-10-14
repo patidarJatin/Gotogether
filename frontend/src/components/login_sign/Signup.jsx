@@ -23,7 +23,7 @@ const Signup = () => {
     if (data) {
         handleSuccess("Login Successful 🎉");
         setTimeout(() => {
-                navigate("/home");
+                navigate("/");
               }, 800);
     }
     if (error) {
@@ -67,7 +67,7 @@ const Signup = () => {
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">
     {/* 🔹 Background Overlay (blurs everything behind) */}
-    <div className="absolute inset-0 backdrop-blur-xs bg-black/20"  onClick={()=>navigate('/home')}></div>
+    <div className="absolute inset-0 backdrop-blur-xs bg-black/20"  onClick={()=>navigate('/')}></div>
 
     {/* 🔹 Login Card */}
     <div className="relative w-[80vw] max-w-md shadow-xl rounded-2xl p-10 bg-white backdrop-blur-sm z-10">
