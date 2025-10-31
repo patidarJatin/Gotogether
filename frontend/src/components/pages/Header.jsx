@@ -6,7 +6,7 @@ export default function Header() {
   const [destination, setDestination] = useState("");
 
   return (
-    <div className="mt-7 md:mt-0 md:h-[90vh] flex items-center justify-center bg-[10%] px-6">
+    <div className="mt-18 md:mt-15 md:h-[90vh] flex items-center justify-center bg-[10%] px-6 ">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl items-center">
         {/* Left Section */}
         <div className="space-y-6">

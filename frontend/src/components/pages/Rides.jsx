@@ -3,10 +3,10 @@ import { FaUser, FaClock, FaLocationArrow, FaMapMarkerAlt } from "react-icons/fa
 
 const Rides = () => {
   return (
-    <div className="min-h-screen w-full bg-white flex flex-col">
+    <div className="min-h-screen w-full bg-white flex flex-col  ">
 
       {/* Main Section */}
-      <main className="flex flex-col lg:flex-row flex-1">
+      <main className="flex flex-col lg:flex-row flex-1 mt-16">
         {/* Left side form */}
         <div className="w-full lg:w-1/3 p-6 flex justify-center items-start">
           <div className="w-full max-w-md border rounded-xl shadow p-6 space-y-4">

@@ -4,7 +4,7 @@ import Navbar from './components/pages/Navbar'
 const App = () => {
   return (
     <div>
-      {/* <Navbar/> */}
+      <Navbar/>
       <Routing/>
       
     </div>

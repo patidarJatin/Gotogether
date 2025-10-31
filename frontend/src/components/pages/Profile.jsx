@@ -128,9 +128,9 @@ const PersonalInfo = () => {
   }
 
   return (
-    <div className="max-w-xl mx-auto bg-white shadow-md rounded-lg p-6 mt-8">
+    <div className="max-w-xl mx-auto bg-white shadow-md rounded-lg p-6 mt-4">
       {/* Title */}
-      <h2 className="text-3xl font-bold mb-6">Personal info</h2>
+      <h2 className="text-3xl font-bold mb-4">Personal info</h2>
 
       {/* Profile Section */}
       <div className="mb-6">
@@ -209,4 +209,3 @@ const PersonalInfo = () => {
 };
 
 export default PersonalInfo;
-

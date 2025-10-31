@@ -12,6 +12,7 @@ import UserProtectWrapper from '../components/login_sign/UserProtectWrapper'
 import UserLogout from '../components/login_sign/UserLogout'
 import CaptainLogin from '../components/login_sign/CaptainLogin'
 import CaptainSignin from '../components/login_sign/CaptainSignin'
+import About from '../components/pages/About'
 
 const Routing = () => {
   return (
@@ -19,6 +20,7 @@ const Routing = () => {
       <Routes>
         <Route path='/' element={<Home/>}/>
         <Route path='/rides' element={<UserProtectWrapper><Rides/></UserProtectWrapper>}/>
+        <Route path='/About' element={<About/>}/>
 
         <Route path='/users/register' element={<Signup/>}/>
         <Route path='/users/login' element={<Login/>}/>

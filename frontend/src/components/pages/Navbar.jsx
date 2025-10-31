@@ -30,13 +30,12 @@ const Navbar = () => {
     const confirmLogout = window.confirm("Are you sure you want to logout?");
     if (confirmLogout === true) {
       localStorage.removeItem("token"); // ✅ clear token
-      //   navigate("/users/logout");
       window.location.href = "/users/logout";
     }
   };
 
   return (
-    <nav className="w-full ">
+    <nav className="w-[98%] fixed bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
@@ -70,6 +69,19 @@ const Navbar = () => {
             >
               Ride
             </NavLink>
+            <NavLink
+              to="/About"
+              className={({ isActive }) =>
+                `px-4 py-2 rounded-full text-sm font-medium ${
+                  isActive
+                    ? "text-blue-600 bg-blue-50"
+                    : "text-gray-700 hover:text-blue-600 hover:bg-gray-100"
+                }`
+              }
+            >
+              About
+            </NavLink>
+
           </div>
 
           {/* Desktop Profile/Login Dropdowns */}
@@ -233,6 +245,7 @@ const Navbar = () => {
                       >
                         Captain Login
                       </NavLink>
+                      
                     </>
                   ) : (
                     <>
