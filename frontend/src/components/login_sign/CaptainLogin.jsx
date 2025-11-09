@@ -28,7 +28,7 @@ const CaptainLogin = () => {
   useEffect(() => {
     if (data) {
       handleSuccess("Login Successful 🎉");
-      const timer = setTimeout(() => navigate("/"), 800);
+      const timer = setTimeout(() => navigate("/captains-Home"), 800);
       return () => clearTimeout(timer);
     }
   }, [data]);
@@ -59,10 +59,6 @@ const CaptainLogin = () => {
         dispatch(captainLogin(values.email, values.password));
       },
     });
-
-  const loginWithGoogle = () => {
-    window.open("http://localhost:3000/auth/google", "_self");
-  };
 
   return (
     <div className="fixed inset-0 flex items-center justify-center z-50">
@@ -137,14 +133,14 @@ const CaptainLogin = () => {
             {errors.password && touched.password && (
               <p className="text-red-500 text-xs">{errors.password}</p>
             )}
-            <div className="text-right mt-1">
+            {/* <div className="text-right mt-1">
               <Link
                 to="/forgetPassword"
                 className="text-sm text-blue-500 hover:underline"
               >
                 Forgot Password?
               </Link>
-            </div>
+            </div> */}
           </div>
 
           {/* Submit Button */}
@@ -164,19 +160,19 @@ const CaptainLogin = () => {
         {/* Divider */}
         <div className="flex items-center my-2">
           <hr className="flex-1 border-gray-300" />
-          <span className="px-3 text-gray-400 text-sm">Or sign in with</span>
+          <span className="px-3 text-gray-400 text-sm">Or</span>
           <hr className="flex-1 border-gray-300" />
         </div>
 
         {/* Other Options */}
         <div className="flex flex-col gap-4">
-          <button
+          {/* <button
             onClick={loginWithGoogle}
             className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
           >
             <FcGoogle className="text-lg" />
             <span>Continue with Google</span>
-          </button>
+          </button> */}
           <button
             onClick={() => navigate("/captains/signin")}
             className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"

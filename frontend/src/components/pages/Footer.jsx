@@ -1,5 +1,6 @@
 // import React from "react";
 import { FaFacebook, FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -18,8 +19,9 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-semibold text-white mb-3">Quick Links</h3>
           <ul className="space-y-2 text-sm">
-            <li><a href="#home" className="hover:text-white">Home</a></li>
-            <li><a href="#about" className="hover:text-white">About</a></li>
+            
+            <li><NavLink to='/' className="hover:text-white">Home</NavLink></li>
+            <li><NavLink to='/About' className="hover:text-white">About</NavLink></li>
             <li><a href="#features" className="hover:text-white">Features</a></li>
             <li><a href="#contact" className="hover:text-white">Contact</a></li>
           </ul>

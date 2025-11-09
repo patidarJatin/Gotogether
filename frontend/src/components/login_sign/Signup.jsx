@@ -179,16 +179,16 @@ const Signup = () => {
         {/* Divider */}
         <div className="flex items-center my-1">
           <hr className="flex-1 border-gray-300" />
-          <span className="px-3 text-gray-400 text-sm">Or sign up with</span>
+          <span className="px-3 text-gray-400 text-sm">Or</span>
           <hr className="flex-1 border-gray-300" />
         </div>
 
         {/* Google + Back */}
         <div className="flex flex-col justify-center gap-2">
-          <button className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3">
+          {/* <button className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3">
             <FcGoogle className="text-lg" />
             <span>Continue with Google</span>
-          </button>
+          </button> */}
           <button
             className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
             onClick={() => navigate("/users/login")}

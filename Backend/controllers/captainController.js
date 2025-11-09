@@ -8,10 +8,12 @@ module.exports.registerCaptain = async (req, res) => {
     // 1. Validate incoming data
     captainValidate(req);
 
-    const { username, email, password } = req.body;
+    const { username, email, password ,vehicle} = req.body;
     // const { color, plate, capacity, vehicleType } = req.body.vehicle
 
     // 2. Check if captain already exists
+    // console.log("Received Data:", req.body);
+
     const existingUser = await captainModel.findOne({ email });
     if (existingUser) {
       return res.status(409).json({
@@ -26,6 +28,7 @@ module.exports.registerCaptain = async (req, res) => {
       username,
       email,
       password,
+      vehicle
       // vehicle: {
       //   color,
       //   plate,

@@ -136,14 +136,14 @@ const Login = () => {
             {errors.password && touched.password && (
               <p className="text-red-500 text-xs">{errors.password}</p>
             )}
-            <div className="text-right mt-1">
+            {/* <div className="text-right mt-1">
               <Link
                 to="/forgetPassword"
                 className="text-sm text-blue-500 hover:underline"
               >
                 Forgot Password?
               </Link>
-            </div>
+            </div> */}
           </div>
 
           {/* Submit Button */}
@@ -169,13 +169,13 @@ const Login = () => {
 
         {/* Other Options */}
         <div className="flex flex-col gap-4">
-          <button
+          {/* <button
             onClick={loginWithGoogle}
             className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
           >
             <FcGoogle className="text-lg" />
             <span>Continue with Google</span>
-          </button>
+          </button> */}
           <button
             onClick={() => navigate("/users/register")}
             className="w-full py-1.5 rounded-2xl bg-gray-100 text-black font-semibold shadow-lg transition-all duration-200 hover:scale-105 flex items-center justify-center gap-3"
